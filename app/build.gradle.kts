@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.prostore"
+    namespace = "com.example.pizzapp"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.prostore"
+        applicationId = "com.example.pizzapp"
         minSdk = 29
         targetSdk = 36
         versionCode = 1
@@ -25,16 +25,15 @@ android {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-
             )
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "11"
+    kotlin {
+        jvmToolchain(17)
     }
     buildFeatures {
         compose = true
@@ -58,6 +57,7 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.auth)
+    implementation(libs.firebase.storage)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
